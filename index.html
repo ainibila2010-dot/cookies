@@ -2,29 +2,35 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dapur Remah | Cookie Rumahan</title>
-<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dapur Remah | Cookie rumahan Surabaya</title>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-  :root { --pink:#ffe3ea; --pink-tua:#e8708f; --coklat:#5b3a32; --krem:#fffaf5; }
+  :root { --frambos:#c4365f; --blush:#ffe8ef; --pink:#f9b8cc; --tua:#8e2646; --tinta:#3b2320; --mentega:#f6c85f; --kertas:#ffffff; }
   * { margin:0; padding:0; box-sizing:border-box; }
   html { scroll-behavior:smooth; }
-  body { font-family:'Nunito',sans-serif; background:var(--krem); color:var(--coklat); line-height:1.6; }
-  h1,h2,h3,.logo { font-family:'Gaegu',cursive; line-height:1.2; }
+  body { font-family:'Nunito',system-ui,sans-serif; background:var(--blush); color:var(--tinta); line-height:1.6; }
+  h1,h2,h3,.logo { font-family:'Gaegu','Comic Sans MS',cursive; line-height:1.15; }
   a { color:inherit; text-decoration:none; }
+  :focus-visible { outline:3px solid var(--tinta); outline-offset:3px; }
 
-  nav { display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center; padding:14px 6%; background:var(--pink); position:sticky; top:0; z-index:5; }
-  .logo { font-size:1.8rem; }
-  nav div a { margin-left:18px; font-weight:700; }
+  /* nav + hero satu blok frambos */
+  nav { position:sticky; top:0; z-index:5; display:flex; flex-wrap:wrap; gap:8px 24px; justify-content:space-between; align-items:center; padding:12px 6%; background:var(--pink); color:var(--tinta); }
+  .logo { font-size:1.9rem; }
+  nav div a { font-weight:800; margin-left:20px; }
+  nav div a:hover { text-decoration:underline; text-underline-offset:4px; }
 
-  header { background:var(--pink); display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:50px; padding:50px 6% 70px; }
-  header .teks { max-width:430px; }
-  header h1 { font-size:3.2rem; margin-bottom:12px; }
-  .tombol { display:inline-block; background:var(--pink-tua); color:#fff; border:none; border-radius:30px; padding:11px 24px; font:700 1rem 'Nunito',sans-serif; cursor:pointer; box-shadow:0 4px 0 #bd4d6c; margin-top:16px; }
-  .tombol:active { transform:translateY(3px); box-shadow:0 1px 0 #bd4d6c; }
+  header { background:var(--pink); color:var(--tinta); display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:40px 70px; padding:40px 6% 64px; }
+  header .teks { max-width:440px; }
+  header h1 { font-size:clamp(2.6rem,7vw,4.2rem); margin-bottom:14px; }
+  header p { font-size:1.1rem; }
+  .tombol { display:inline-block; background:var(--frambos); color:#fff; border-radius:999px; padding:11px 24px; font:800 1rem 'Nunito',sans-serif; cursor:pointer; box-shadow:0 4px 0 var(--tua); margin-top:20px; text-align:center; }
+  .tombol:active { transform:translateY(3px); box-shadow:0 1px 0 var(--tua); }
 
-  /* cookie digambar pakai CSS */
-  .cookie { --adonan:#dca261; --chip:#5a3020; width:130px; height:130px; border-radius:48% 52% 50% 50%; margin:0 auto; position:relative;
+  .gelombang { height:22px; background:radial-gradient(circle at 20px 0, var(--pink) 20px, transparent 21px) 0 0/40px 22px repeat-x; }
+
+  /* cookie dari CSS */
+  .cookie { --adonan:#dca261; --chip:#5a3020; flex:none; width:84px; height:84px; border-radius:48% 52% 50% 50%; position:relative;
     background:
       radial-gradient(circle at 28% 30%, var(--chip) 0 8%, transparent 9%),
       radial-gradient(circle at 68% 22%, var(--chip) 0 6%, transparent 7%),
@@ -32,136 +38,176 @@
       radial-gradient(circle at 22% 70%, var(--chip) 0 6%, transparent 7%),
       radial-gradient(circle at 55% 84%, var(--chip) 0 7%, transparent 8%),
       var(--adonan);
-    box-shadow:inset -7px -8px 0 rgba(0,0,0,.08); }
-  .besar { width:230px; height:230px; margin:0; animation:goyang 4s ease-in-out infinite; }
-  /* wajah lucu */
-  .besar::before { content:"•ᴗ•"; position:absolute; inset:0; display:grid; place-items:center; font-size:3.2rem; }
-  .besar::after { content:""; position:absolute; top:55%; left:22%; width:30px; height:15px; border-radius:50%; background:#f28ca3; box-shadow:98px 0 #f28ca3; opacity:.7; }
-  @keyframes goyang { 0%,100% { transform:rotate(-6deg); } 50% { transform:rotate(6deg); } }
-
-  /* pinggiran bergelombang seperti tenda toko */
-  .gelombang { height:22px; background:radial-gradient(circle at 20px 0, var(--pink) 20px, transparent 21px) 0 0/40px 22px repeat-x; }
-
-  section { padding:50px 6%; text-align:center; }
-  h2 { font-size:2.4rem; margin-bottom:26px; }
-  .produk { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:24px; max-width:960px; margin:auto; }
-  .kartu { background:#fff; border:2px dashed #f5b5c5; border-radius:22px; padding:24px 18px; transition:transform .2s; }
-  .kartu:hover { transform:rotate(-2deg) translateY(-5px); }
-  .kartu h3 { font-size:1.6rem; margin-top:14px; }
-  .harga { font-weight:700; color:var(--pink-tua); }
+    box-shadow:inset -5px -6px 0 rgba(0,0,0,.1); }
   .coklat { --adonan:#7a4b39; --chip:#fff3e6; }
   .matcha { --adonan:#b7c987; --chip:#fffbe8; }
   .velvet { --adonan:#b9475a; --chip:#fff3e6; }
+  .besar { width:min(240px,62vw); height:min(240px,62vw); animation:goyang 4s ease-in-out infinite; }
+  .besar::before { content:"•ᴗ•"; position:absolute; inset:0; display:grid; place-items:center; font-size:clamp(2.4rem,9vw,3.3rem); }
+  .besar::after { content:""; position:absolute; top:56%; left:20%; right:20%; height:15%; background:radial-gradient(circle,#f28ca3 0 60%,transparent 62%) 0 50%/18% 100% no-repeat, radial-gradient(circle,#f28ca3 0 60%,transparent 62%) 100% 50%/18% 100% no-repeat; opacity:.75; }
+  @keyframes goyang { 0%,100% { transform:rotate(-6deg); } 50% { transform:rotate(6deg); } }
 
-  #keranjang .kotak { max-width:460px; margin:auto; background:var(--pink); border-radius:22px; padding:26px; }
-  #daftar { list-style:none; }
-  #daftar li { display:flex; justify-content:space-between; gap:10px; border-bottom:1px dashed var(--pink-tua); padding:8px 0; text-align:left; }
-  #daftar button { border:none; background:#fff; color:var(--coklat); border-radius:50%; width:26px; height:26px; cursor:pointer; }
-  #total { font-size:1.2rem; font-weight:700; margin-top:14px; }
+  section { padding:48px 6%; scroll-margin-top:64px; }
+  h2 { font-size:2.5rem; margin-bottom:6px; }
+  .catatan { margin-bottom:26px; opacity:.8; }
 
-  footer { background:var(--coklat); color:var(--pink); text-align:center; padding:24px; }
+  /* daftar menu, bukan kartu seragam */
+  .menu { list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr)); gap:0 56px; max-width:1000px; margin:0 auto; }
+  .menu li { display:flex; gap:18px; align-items:center; padding:20px 0; border-bottom:2px dotted rgba(59,35,32,.35); }
+  .menu .isi { flex:1; min-width:0; }
+  .menu h3 { font-size:1.7rem; }
+  .menu p { font-size:.95rem; }
+  .harga { font-weight:800; color:var(--frambos); align-self:flex-start; padding-top:6px; white-space:nowrap; }
+  .pilih { display:inline-block; margin-top:8px; padding:6px 16px; border:2px solid var(--tinta); border-radius:999px; font-weight:800; font-size:.9rem; cursor:pointer; }
+  .pilih:hover { background:var(--pink); }
+  .pilih input { position:absolute; opacity:0; pointer-events:none; }
+  .pilih .sudah { display:none; }
+  .pilih:has(:checked) { background:var(--tinta); color:var(--blush); }
+  .pilih:has(:checked) .sudah { display:inline; }
+  .pilih:has(:checked) .belum { display:none; }
+  .pilih:has(:focus-visible) { outline:3px solid var(--frambos); outline-offset:3px; }
+
+  /* keranjang seperti struk */
+  .struk { position:relative; max-width:440px; margin:0 auto 14px; background:var(--kertas); padding:26px 24px 22px; box-shadow:0 2px 0 rgba(59,35,32,.15); }
+  .struk::after { content:""; position:absolute; left:0; right:0; top:100%; height:10px; background:linear-gradient(-45deg,transparent 8px,var(--kertas) 0) 0 0/16px 10px, linear-gradient(45deg,transparent 8px,var(--kertas) 0) 0 0/16px 10px; }
+  .struk h2 { font-size:2rem; margin-bottom:10px; }
+  .kosong { padding:6px 0 4px; }
+  .item { display:none; justify-content:space-between; gap:16px; padding:7px 0; border-bottom:1px dotted rgba(59,35,32,.4); }
+  .tombol.wa { display:none; width:100%; margin-top:18px; }
+  .reset { display:block; margin:26px auto 0; background:none; border:none; color:inherit; text-decoration:underline; text-underline-offset:3px; cursor:pointer; font:inherit; }
+  body:has(:checked) .kosong { display:none; }
+  body:has(#a:checked) .ia { display:flex; }
+  body:has(#b:checked) .ib { display:flex; }
+  body:has(#c:checked) .ic { display:flex; }
+  body:has(#d:checked) .id { display:flex; }
+
+  footer { background:var(--tua); color:var(--blush); padding:40px 6% 24px; }
+  .footer-isi { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.4fr); gap:28px 48px; max-width:1000px; margin:0 auto; align-items:center; }
+  footer h2 { font-size:2rem; margin-bottom:8px; }
+  footer p { margin-bottom:10px; }
+  footer a.rute { text-decoration:underline; text-underline-offset:4px; font-weight:800; }
+  .peta { width:100%; height:280px; border:0; border-radius:18px; background:var(--pink); }
+  .hak { text-align:center; margin:30px auto 0; padding-top:18px; border-top:1px dotted rgba(255,232,239,.45); max-width:1000px; }
+
+  @media (max-width:700px) { .footer-isi { grid-template-columns:1fr; } .peta { height:240px; } }
+  @media (max-width:520px) {
+    nav { padding:10px 5%; }
+    .logo { font-size:1.5rem; }
+    nav div a { margin-left:14px; }
+    header { text-align:center; padding:30px 6% 48px; }
+    section { padding:36px 5%; }
+    .menu li { gap:14px; }
+    .cookie { width:68px; height:68px; }
+    .besar { width:min(240px,62vw); height:min(240px,62vw); }
+  }
+  @media (prefers-reduced-motion:reduce) { .besar { animation:none; } html { scroll-behavior:auto; } }
+
+  /* tombol WA mengikuti isi keranjang */
+  body:has(#a:checked):not(:has(#b:checked)):not(:has(#c:checked)):not(:has(#d:checked)) .a { display:block; }
+  body:not(:has(#a:checked)):has(#b:checked):not(:has(#c:checked)):not(:has(#d:checked)) .b { display:block; }
+  body:not(:has(#a:checked)):not(:has(#b:checked)):has(#c:checked):not(:has(#d:checked)) .c { display:block; }
+  body:not(:has(#a:checked)):not(:has(#b:checked)):not(:has(#c:checked)):has(#d:checked) .d { display:block; }
+  body:has(#a:checked):has(#b:checked):not(:has(#c:checked)):not(:has(#d:checked)) .ab { display:block; }
+  body:has(#a:checked):not(:has(#b:checked)):has(#c:checked):not(:has(#d:checked)) .ac { display:block; }
+  body:has(#a:checked):not(:has(#b:checked)):not(:has(#c:checked)):has(#d:checked) .ad { display:block; }
+  body:not(:has(#a:checked)):has(#b:checked):has(#c:checked):not(:has(#d:checked)) .bc { display:block; }
+  body:not(:has(#a:checked)):has(#b:checked):not(:has(#c:checked)):has(#d:checked) .bd { display:block; }
+  body:not(:has(#a:checked)):not(:has(#b:checked)):has(#c:checked):has(#d:checked) .cd { display:block; }
+  body:has(#a:checked):has(#b:checked):has(#c:checked):not(:has(#d:checked)) .abc { display:block; }
+  body:has(#a:checked):has(#b:checked):not(:has(#c:checked)):has(#d:checked) .abd { display:block; }
+  body:has(#a:checked):not(:has(#b:checked)):has(#c:checked):has(#d:checked) .acd { display:block; }
+  body:not(:has(#a:checked)):has(#b:checked):has(#c:checked):has(#d:checked) .bcd { display:block; }
+  body:has(#a:checked):has(#b:checked):has(#c:checked):has(#d:checked) .abcd { display:block; }
 </style>
 </head>
 <body>
 
 <nav>
   <a href="#" class="logo">🍪 Dapur Remah</a>
-  <div><a href="#menu">Menu</a><a href="#keranjang">Keranjang (<span id="jumlah">0</span>)</a></div>
+  <div><a href="#menu">Menu</a><a href="#keranjang">Keranjang</a></div>
 </nav>
 
 <header>
   <div class="teks">
-    <h1>Cookie anget, hati ikut anget ♡</h1>
+    <h1>Cookie anget, hati ikut anget</h1>
     <p>Renyah di pinggir, lembut di tengah. Pilih rasa favoritmu, lalu pesan lewat WhatsApp.</p>
     <a href="#menu" class="tombol">Lihat menu</a>
   </div>
-  <div class="cookie besar"></div>
+  <div class="cookie besar" role="img" aria-label="Ilustrasi cookie tersenyum"></div>
 </header>
 <div class="gelombang"></div>
 
+<form>
 <section id="menu">
-  <h2>Baru keluar oven 🎀</h2>
-  <div class="produk">
-    <div class="kartu">
-      <div class="cookie"></div>
-      <h3>Choco Chip Klasik</h3>
-      <p>Andalan yang nggak pernah salah.</p>
-      <p class="harga">Rp12.000</p>
-      <button class="tombol" onclick="tambah('Choco Chip Klasik',12000)">+ Keranjang</button>
-    </div>
-    <div class="kartu">
-      <div class="cookie coklat"></div>
-      <h3>Double Choco</h3>
-      <p>Buat kamu tim cokelat garis keras.</p>
-      <p class="harga">Rp14.000</p>
-      <button class="tombol" onclick="tambah('Double Choco',14000)">+ Keranjang</button>
-    </div>
-    <div class="kartu">
-      <div class="cookie matcha"></div>
-      <h3>Matcha White Choco</h3>
-      <p>Pahit tipis, manisnya pas.</p>
-      <p class="harga">Rp15.000</p>
-      <button class="tombol" onclick="tambah('Matcha White Choco',15000)">+ Keranjang</button>
-    </div>
-    <div class="kartu">
-      <div class="cookie velvet"></div>
-      <h3>Red Velvet</h3>
-      <p>Cantik, lembut, sedikit manja.</p>
-      <p class="harga">Rp15.000</p>
-      <button class="tombol" onclick="tambah('Red Velvet',15000)">+ Keranjang</button>
-    </div>
-  </div>
+  <h2>Baru keluar oven</h2>
+  <p class="catatan">Harga per cookie. Centang yang kamu mau, total langsung muncul di keranjang.</p>
+  <ul class="menu">
+    <li>
+      <div class="cookie" aria-hidden="true"></div>
+      <div class="isi"><h3>Choco Chip Klasik</h3><p>Andalan yang nggak pernah salah.</p>
+        <label class="pilih"><input type="checkbox" id="a"><span class="belum">Tambah ke keranjang</span><span class="sudah">✓ Di keranjang</span></label></div>
+      <span class="harga">Rp12.000</span>
+    </li>
+    <li>
+      <div class="cookie coklat" aria-hidden="true"></div>
+      <div class="isi"><h3>Double Choco</h3><p>Buat kamu tim cokelat garis keras.</p>
+        <label class="pilih"><input type="checkbox" id="b"><span class="belum">Tambah ke keranjang</span><span class="sudah">✓ Di keranjang</span></label></div>
+      <span class="harga">Rp14.000</span>
+    </li>
+    <li>
+      <div class="cookie matcha" aria-hidden="true"></div>
+      <div class="isi"><h3>Matcha White Choco</h3><p>Pahit tipis, manisnya pas.</p>
+        <label class="pilih"><input type="checkbox" id="c"><span class="belum">Tambah ke keranjang</span><span class="sudah">✓ Di keranjang</span></label></div>
+      <span class="harga">Rp15.000</span>
+    </li>
+    <li>
+      <div class="cookie velvet" aria-hidden="true"></div>
+      <div class="isi"><h3>Red Velvet</h3><p>Cantik, lembut, sedikit manja.</p>
+        <label class="pilih"><input type="checkbox" id="d"><span class="belum">Tambah ke keranjang</span><span class="sudah">✓ Di keranjang</span></label></div>
+      <span class="harga">Rp15.000</span>
+    </li>
+  </ul>
 </section>
 
 <section id="keranjang">
-  <h2>Toples belanjamu</h2>
-  <div class="kotak">
-    <ul id="daftar"></ul>
-    <p id="total">Masih kosong, nih (｡•́︿•̀｡)</p>
-    <button class="tombol" onclick="pesan()">Pesan via WhatsApp</button>
+  <div class="struk">
+    <h2>Keranjang</h2>
+    <p class="kosong">Masih kosong. Pilih cookie dulu di menu.</p>
+    <p class="item ia"><span>Choco Chip Klasik</span><b>Rp12.000</b></p>
+    <p class="item ib"><span>Double Choco</span><b>Rp14.000</b></p>
+    <p class="item ic"><span>Matcha White Choco</span><b>Rp15.000</b></p>
+    <p class="item id"><span>Red Velvet</span><b>Rp15.000</b></p>
+    <a class="tombol wa a" href="https://wa.me/6285857685373?text=Halo%2C%20aku%20mau%20pesan%3A%20Choco%20Chip%20Klasik.%20Total%20Rp12.000">Pesan via WhatsApp · Rp12.000</a>
+    <a class="tombol wa b" href="https://wa.me/6285857685373?text=Halo%2C%20aku%20mau%20pesan%3A%20Double%20Choco.%20Total%20Rp14.000">Pesan via WhatsApp · Rp14.000</a>
+    <a class="tombol wa c" href="https://wa.me/6285857685373?text=Halo%2C%20aku%20mau%20pesan%3A%20Matcha%20White%20Choco.%20Total%20Rp15.000">Pesan via WhatsApp · Rp15.000</a>
+    <a class="tombol wa d" href="https://wa.me/6285857685373?text=Halo%2C%20aku%20mau%20pesan%3A%20Red%20Velvet.%20Total%20Rp15.000">Pesan via WhatsApp · Rp15.000</a>
+    <a class="tombol wa ab" href="https://wa.me/6285857685373?text=Halo%2C%20aku%20mau%20pesan%3A%20Choco%20Chip%20Klasik%2C%20Double%20Choco.%20Total%20Rp26.000">Pesan via WhatsApp · Rp26.000</a>
+    <a class="tombol wa ac" href="https://wa.me/6285857685373?text=Halo%2C%20aku%20mau%20pesan%3A%20Choco%20Chip%20Klasik%2C%20Matcha%20White%20Choco.%20Total%20Rp27.000">Pesan via WhatsApp · Rp27.000</a>
+    <a class="tombol wa ad" href="https://wa.me/6285857685373?text=Halo%2C%20aku%20mau%20pesan%3A%20Choco%20Chip%20Klasik%2C%20Red%20Velvet.%20Total%20Rp27.000">Pesan via WhatsApp · Rp27.000</a>
+    <a class="tombol wa bc" href="https://wa.me/6285857685373?text=Halo%2C%20aku%20mau%20pesan%3A%20Double%20Choco%2C%20Matcha%20White%20Choco.%20Total%20Rp29.000">Pesan via WhatsApp · Rp29.000</a>
+    <a class="tombol wa bd" href="https://wa.me/6285857685373?text=Halo%2C%20aku%20mau%20pesan%3A%20Double%20Choco%2C%20Red%20Velvet.%20Total%20Rp29.000">Pesan via WhatsApp · Rp29.000</a>
+    <a class="tombol wa cd" href="https://wa.me/6285857685373?text=Halo%2C%20aku%20mau%20pesan%3A%20Matcha%20White%20Choco%2C%20Red%20Velvet.%20Total%20Rp30.000">Pesan via WhatsApp · Rp30.000</a>
+    <a class="tombol wa abc" href="https://wa.me/6285857685373?text=Halo%2C%20aku%20mau%20pesan%3A%20Choco%20Chip%20Klasik%2C%20Double%20Choco%2C%20Matcha%20White%20Choco.%20Total%20Rp41.000">Pesan via WhatsApp · Rp41.000</a>
+    <a class="tombol wa abd" href="https://wa.me/6285857685373?text=Halo%2C%20aku%20mau%20pesan%3A%20Choco%20Chip%20Klasik%2C%20Double%20Choco%2C%20Red%20Velvet.%20Total%20Rp41.000">Pesan via WhatsApp · Rp41.000</a>
+    <a class="tombol wa acd" href="https://wa.me/6285857685373?text=Halo%2C%20aku%20mau%20pesan%3A%20Choco%20Chip%20Klasik%2C%20Matcha%20White%20Choco%2C%20Red%20Velvet.%20Total%20Rp42.000">Pesan via WhatsApp · Rp42.000</a>
+    <a class="tombol wa bcd" href="https://wa.me/6285857685373?text=Halo%2C%20aku%20mau%20pesan%3A%20Double%20Choco%2C%20Matcha%20White%20Choco%2C%20Red%20Velvet.%20Total%20Rp44.000">Pesan via WhatsApp · Rp44.000</a>
+    <a class="tombol wa abcd" href="https://wa.me/6285857685373?text=Halo%2C%20aku%20mau%20pesan%3A%20Choco%20Chip%20Klasik%2C%20Double%20Choco%2C%20Matcha%20White%20Choco%2C%20Red%20Velvet.%20Total%20Rp56.000">Pesan via WhatsApp · Rp56.000</a>
   </div>
+  <button type="reset" class="reset">Kosongkan keranjang</button>
 </section>
+</form>
 
-<footer>Dapur Remah · dipanggang dengan sayang ♡</footer>
-
-<script>
-  const NOMOR_WA = "6285857685373"; // nomor WhatsApp toko
-  const isi = {};
-  const rupiah = n => "Rp" + n.toLocaleString("id-ID");
-  const hitungTotal = () => Object.values(isi).reduce((t, p) => t + p.harga * p.qty, 0);
-
-  function tambah(nama, harga) {
-    if (!isi[nama]) isi[nama] = { harga, qty: 0 };
-    isi[nama].qty++;
-    tampil();
-  }
-
-  function kurang(nama) {
-    if (--isi[nama].qty === 0) delete isi[nama];
-    tampil();
-  }
-
-  function tampil() {
-    const daftar = document.getElementById("daftar");
-    daftar.innerHTML = "";
-    let jumlah = 0;
-    for (const [nama, p] of Object.entries(isi)) {
-      jumlah += p.qty;
-      const li = document.createElement("li");
-      li.innerHTML = `<span>${nama} × ${p.qty}</span><span>${rupiah(p.harga * p.qty)} <button aria-label="Kurangi">−</button></span>`;
-      li.querySelector("button").onclick = () => kurang(nama);
-      daftar.appendChild(li);
-    }
-    document.getElementById("jumlah").textContent = jumlah;
-    document.getElementById("total").textContent = jumlah ? "Total: " + rupiah(hitungTotal()) : "Masih kosong, nih (｡•́︿•̀｡)";
-  }
-
-  function pesan() {
-    const baris = Object.entries(isi).map(([nama, p]) => `- ${nama} x${p.qty}`);
-    if (!baris.length) return alert("Pilih cookie dulu, ya!");
-    const teks = `Halo, aku mau pesan:\n${baris.join("\n")}\nTotal: ${rupiah(hitungTotal())}`;
-    window.open(`https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(teks)}`, "_blank");
-  }
-</script>
+<footer>
+  <div class="footer-isi">
+    <div>
+      <h2>Ambil di dapur kami</h2>
+      <p>Pesanan dari WhatsApp bisa diambil langsung. Kirim pesan dulu supaya cookie-nya disiapkan.</p>
+      <!-- Ganti "Surabaya" di dua tempat bawah ini dengan alamat dapurmu yang sebenarnya -->
+      <a class="rute" href="https://www.google.com/maps/search/?api=1&query=Surabaya" target="_blank" rel="noopener">Buka di Google Maps</a>
+    </div>
+    <iframe class="peta" title="Peta lokasi Dapur Remah" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Surabaya&output=embed"></iframe>
+  </div>
+  <p class="hak">Dapur Remah · dipanggang dengan sayang</p>
+</footer>
 </body>
 </html>
